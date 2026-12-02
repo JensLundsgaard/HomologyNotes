@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+\newcommand{\arr}[1]{\xrightarrow{#1}}
+\newcommand{\objs}{\text{ob}}
+\newcommand{\homset}{\text{hom}} % not necessarily a set
+\newcommand{\diag}[1]{%
+  \begin{center}
+  \begin{tikzcd}[ampersand replacement=\&]
+    #1
+  \end{tikzcd}
+  \end{center}
+}
+\newcommand{\cat}[1]{\mathbf{#1}}
+\newcommand{\catt}[1]{\textbf{#1}}
+
+\title{Homology Notes}
+\author{Jens Lundsgaard}
+
+\begin{document}
+\maketitle
+
+\section{Preadditive Categories}
+\label{preadditive}
+A preadditive category $\cat{A}$ is a category where for any two objects $X,Y \in \objs(\cat{A})$, $\homset(X,Y)$ is an abelian group $(A_{X,Y}, 0, +)$. 
+
+\section{Abelian Categories}
+\label{abelian}
+An abelian category $\cat{A}$ is a category satisfying the following properties:
+\begin{enumerate}
+    \item $\cat{A}$ is \hyperlink{preadditive}{pre-additive}.
+    \item ...
+\end{enumerate}
+
+\end{document}
