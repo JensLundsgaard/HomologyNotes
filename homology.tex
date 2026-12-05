@@ -25,14 +25,55 @@
 
 \section{Preadditive Categories}
 \label{preadditive}
-A preadditive category $\cat{A}$ is a category where for any two objects $X,Y \in \objs(\cat{A})$, $\homset(X,Y)$ is an abelian group $(A_{X,Y}, 0, +)$. 
+A preadditive category $\cat{A}$ is a category where for any two objects $X,Y \in \objs(\cat{A})$, $\homset(X,Y)$ is an abelian group $(A_{X,Y}, 0, +)$ and where morphism composition distributes with $+$, i.e. for a further object $Z$ with $h, i \in \homset(Y,Z)$ and $f, g \in \homset(X,Y)$, the following diagrams commute:
+\diag{
+    X \arrow[rd, swap, "(h \circ f) + (h \circ g)"] \arrow[r, "f + g"] \& Y \arrow[d, "h"]\\
+     \& Z
+}
+
+\diag{
+    X \arrow[rd, swap, "(h\circ f) + (i\circ f)"] \arrow[r, "f"] \& Y \arrow[d, "h + i"]\\
+     \& Z
+}
+
+\section{Zero Morphisms}
+A category $\cat{C}$ is said to have zero morphisms if for all $X, Y \in \objs(\cat{C})$ there is a unique $0_{X,Y} \in \homset(X,Y)$ s.t. for objects $A, B, C \in \objs(\cat{C})$, with $A \arr{f} B$ and $ B\arr{g} C$, the following diagram commutes:
+\diag{
+A \arrow[r, "f"] \arrow[d, swap, "0_{A,B}"] \arrow[rd, "0_{A,C}"] \& B \arrow[d, "0_{B,C}"] \\
+B \arrow[r, "g"] \& C
+}
+
+\section{Equalizers and Coequalizers}
+An equalizer in a category is the limit of an equalizer diagram:
+\diag{
+X \arrow[r, shift left, "f"] \arrow[r, swap, shift right, "g"] \& Y
+}
+Whose limit looks like 
+\diag{
+E \arrow[r, "e"] \& X \arrow[r, shift left, "f"] \arrow[r, swap, shift right, "g"] \& Y
+}
+where $(E, e)$ have the typical universal property of a limit. Let $E$ be known as the equalizer object and $e$ the equalizer morphism.
+
+A coequalizer is the dual notion, where is the above "limit" is replaced with colimit and the direction of morphisms is reversed.
+
+\section{Kernels and Cokernels}
+In a category $\cat{C}$ with zero-morphisms, a kernel of $X \arr{f} Y$ is the equalizer object $E$ of the diagram given my morphisms $f$ and $0_{X,Y}$.
+
+A cokernel is the natural dual notion.
 
 \section{Abelian Categories}
 \label{abelian}
 An abelian category $\cat{A}$ is a category satisfying the following properties:
 \begin{enumerate}
-    \item $\cat{A}$ is \hyperlink{preadditive}{pre-additive}.
-    \item ...
+    \item $\cat{A}$ is preadditive.
+    \item $\cat{A}$ has an object $0$ that is both terminal and initial.
+    \item $\cat{A}$ admits limits and colimits of all diagrams indexed by a category $\cat{J}$ with two isolated objects, and for a fixed $\cat{J}$ that those objects are isomorphic, that is to say $\cat{A}$ has all binary biproducts.
+    \item $\cat{A}$ has all kernels and cokernels.
+    \item Any epimorphism $f$ and monomorphism $g$ in $\cat{A}$ are the kernel morphism and cokernel morphism of some morphisms $f'$ and $g'$ (in compatible homclasses) respectively, that is to say $\cat{A}$ is binormal.
 \end{enumerate}
+
+Indeed this definition is sane; $0_{X,Y}$ is the identity of $\homset(X,Y)$ because for $Z \arr{f,g} X$, $0_{X,Y} \circ (f + g)$ must equal $0_{Z,Y}$ as well as $(0_{X,Y} \circ f) + (0_{X,Y} \circ g) = 0_{Z,Y} + 0_{Z,Y}$, the only such group element is the identity. Furthermore, by uniqueness all morphisms to and from the $0$ object are the zero-morphism. 
+
+
 
 \end{document}
